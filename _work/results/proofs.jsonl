@@ -1,0 +1,6 @@
+{"case": "hello.rt", "expect": "verified", "median_s": 2.419, "min_s": 2.394, "max_s": 2.424, "codes": [0], "rss_mb": 1162}
+{"case": "word_frequency.rs", "expect": "verified", "median_s": 2.95, "min_s": 2.918, "max_s": 2.962, "codes": [0], "rss_mb": 1285}
+{"case": "prime_explorer.rs", "expect": "verified", "median_s": 2.748, "min_s": 2.724, "max_s": 2.749, "codes": [0], "rss_mb": 1179}
+{"case": "good", "expect": "verified", "median_s": 1.965, "min_s": 1.953, "max_s": 1.984, "codes": [0], "rss_mb": 915}
+{"case": "bad", "expect": "refused", "median_s": 0.791, "min_s": 0.78, "max_s": 0.799, "codes": [1], "rss_mb": 614}
+{"case": "bad_call", "expect": "refused", "median_s": 0.832, "min_s": 0.809, "max_s": 0.842, "codes": [1], "rss_mb": 623}

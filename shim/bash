@@ -1,0 +1,21 @@
+#!/usr/bin/bash
+# A `bash` that runs every command line inside the Rattle sandbox. typer finds bash on PATH, so putting
+# this directory first runs each on-screen command in the sandbox, and bash's own `time` measures from
+# the inside (the sandbox's startup is not counted).
+#   - no network; /home, /tmp, /run hidden behind empty tmpfs
+#   - only these are bound back: the Rattle install, rustc's toolchain (read-only) and the working folder
+#   - memory capped by a transient systemd scope
+[ -n "$RATTLE_SANDBOX" ] && exec /usr/bin/bash "$@"   # already inside: plain bash
+RH=/home/USER/rattle_video/community/rattle-x86_64-linux
+SHIM=/home/USER/rattle_video/shim
+exec systemd-run --user --scope --collect --quiet -p MemoryMax=${SANDBOX_MEM:-8G} -p MemorySwapMax=0 -- \
+  bwrap --unshare-all --die-with-parent \
+    --ro-bind / / --dev /dev --proc /proc \
+    --tmpfs /home --tmpfs /tmp --tmpfs /root --tmpfs /run \
+    --ro-bind "$RH" "$RH" --ro-bind "$SHIM" "$SHIM" \
+    --ro-bind /home/USER/.cargo /home/USER/.cargo --ro-bind /home/USER/.rustup /home/USER/.rustup \
+    --bind "$PWD" "$PWD" --chdir "$PWD" \
+    --setenv HOME /tmp --setenv RATTLE_SANDBOX 1 --setenv TIMEFORMAT "real %3R s   user %3U s   sys %3S s" \
+    --setenv PATH "$SHIM:$RH/bin:/home/USER/.cargo/bin:/usr/local/bin:/usr/bin:/bin" \
+    --setenv RUSTUP_HOME /home/USER/.rustup --setenv CARGO_HOME /home/USER/.cargo \
+    /usr/bin/bash "$@"

@@ -1,0 +1,8 @@
+{"tool": "rustc", "n": 100, "first_build_s": 0.992}
+{"tool": "rustc", "n": 100, "edits": 20, "edit_to_binary_ms": {"median": 188.3, "min": 184.8, "max": 194.2}, "edit_to_output_ms": {"median": 191.5}, "distinct_outputs": 20}
+{"tool": "rattle", "n": 100, "first_build_s": 0.081, "first": "ok"}
+{"tool": "rattle", "n": 100, "edits": 20, "edit_to_binary_ms": {"median": 6.1, "min": 5.4, "max": 7.3}, "edit_to_output_ms": {"median": 7.4}, "distinct_outputs": 20}
+{"tool": "rustc", "n": 300, "first_build_s": 2.843}
+{"tool": "rustc", "n": 300, "edits": 20, "edit_to_binary_ms": {"median": 463.3, "min": 446.7, "max": 488.0}, "edit_to_output_ms": {"median": 470.1}, "distinct_outputs": 20}
+{"tool": "rattle", "n": 300, "first_build_s": 0.139, "first": "ok"}
+{"tool": "rattle", "n": 300, "edits": 20, "edit_to_binary_ms": {"median": 9.0, "min": 8.7, "max": 9.7}, "edit_to_output_ms": {"median": 11.3}, "distinct_outputs": 20}

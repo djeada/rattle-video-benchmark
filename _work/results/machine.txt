@@ -1,0 +1,42 @@
+== before
+date: 2026-12-20T23:10:05+01:00
+uptime:  23:10:05 up 13:02,  1 user,  load average: 0,90, 1,24, 1,30
+cpu: 12th Gen Intel(R) Core(TM) i7-12700KF
+governor: powersave
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+kernel: 6.17.0-20-generic
+rattle sha256: f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+top cpu users:
+COMMAND         %CPU
+firefox-bin     17.7
+Xorg            13.0
+RDD Process     11.3
+kdenlive         7.8
+== after
+date: 2026-12-20T23:18:35+01:00
+uptime:  23:18:35 up 13:10,  1 user,  load average: 2,87, 2,21, 1,80
+cpu: 12th Gen Intel(R) Core(TM) i7-12700KF
+governor: powersave
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+kernel: 6.17.0-20-generic
+rattle sha256: f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+top cpu users:
+COMMAND         %CPU
+firefox-bin     17.5
+Xorg            12.9
+RDD Process     11.1
+Isolated Web Co  3.7
+== after rattle compile rerun
+date: 2026-12-20T23:19:37+01:00
+uptime:  23:19:37 up 13:11,  1 user,  load average: 4,81, 2,78, 2,02
+cpu: 12th Gen Intel(R) Core(TM) i7-12700KF
+governor: powersave
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+kernel: 6.17.0-20-generic
+rattle sha256: f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+top cpu users:
+COMMAND         %CPU
+firefox-bin     17.5
+Xorg            12.9
+RDD Process     11.1
+Isolated Web Co  3.7

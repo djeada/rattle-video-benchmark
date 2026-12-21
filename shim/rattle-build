@@ -1,0 +1,14 @@
+#!/usr/bin/bash
+# rattle-build FILE.rs [-o OUT] [-O3]
+# Just fills in the list of standard-library crates for `rattle build --unproved`; the compiler is
+# started with exec, so nothing else runs. This is the same command line that rattle-run assembles.
+RH=/home/USER/rattle_video/community/rattle-x86_64-linux
+LIBS=core,os,access,heap,global,alloc,std
+L=$RH/toolchain/root/bazel-out/k8-fastbuild/bin/library
+src= out= opt=()
+while [ $# -gt 0 ]; do case $1 in -o) out=$2; shift;; -O3) opt=(-O3);; *) src=$1;; esac; shift; done
+name=$(basename "${src%.*}" | tr -c 'A-Za-z0-9_\n' _)
+[ -n "$out" ] || out=$name
+args=(); for l in ${LIBS//,/ }; do args+=("$l=$L/$l/$l.rti"); done
+exec "$RH/bin/rattle" build --unproved "${opt[@]}" --crate-name "$name" --output "$out" \
+  --library-crates "$LIBS" "${args[@]}" "$name=$src,core,access,alloc,os,std"

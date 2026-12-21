@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+build/
+final/
+take/
+community/
+_work/big/
+_work/perf/
+_work/edge/
+_work/src/
+*.mp4
+*.mp3
+*.wav
